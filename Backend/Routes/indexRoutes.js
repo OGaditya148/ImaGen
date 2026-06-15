@@ -19,7 +19,7 @@ router.route('/').post(async (req, res) => {
         if (!prompt) return res.status(400).json({ message: "Prompt is required" });
 
         const response = await openai.images.generate({
-            model:"dall-e-3",
+            model:"gpt-image-2",
             prompt:prompt,
             n: 1,
             size: '1024x1024', // Fixed the size format

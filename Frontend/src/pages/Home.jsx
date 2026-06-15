@@ -14,6 +14,7 @@ const Home = () => {
   const [loading, setLoading] = useState(false);
   const [allPosts, setAllPosts] = useState(null);
   const [searchText, setSearchText] = useState('');
+  const [searchResult,setSearchResult] = useState(null);
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -37,6 +38,14 @@ const Home = () => {
     fetchPosts();
   }, []);
 
+  const handleSearch = (e)=>{
+    setSearchText(e.target.value);
+    setTimeout(()=>{
+      const searchResult = allPosts.filters((item)=> item.name.toLowerCase().includes(searchText.toLowerCase()) || item.prompt.toLowerCase().includes(searchText.toLowerCase()));
+      setSearchResult(searchResult);
+    },1000);
+  }
+
   return (
     <section className="max-w-7xl mx-auto">
       <div>
@@ -53,7 +62,7 @@ const Home = () => {
           name="text"
           placeholder="Search something..."
           value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
+          onChange={handleSearch}
         />
       </div>
 
